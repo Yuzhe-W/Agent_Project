@@ -34,7 +34,7 @@ function safeParseJson(value: string): unknown | null {
     return null;
   }
 }
-// Helper func that scan the message history for a tool being used.
+// tool being used history.
 function hasToolUsage(messages: Message[], toolName: string) {
   for (const message of messages) {
     for (const block of message.content) {
@@ -240,7 +240,7 @@ const agent = new ZypherAgent(
   },
 );
 
-// Register and connect to an MCP server to give the agent web crawling capabilities
+// MCP server
 const firecrawlKey = Deno.env.get("FIRECRAWL_API_KEY");
 if (firecrawlKey) {
   await agent.mcp.registerServer({
@@ -261,7 +261,7 @@ if (firecrawlKey) {
 const topic = Deno.env.get("DOCS_RESEARCH_TOPIC");
 const today = new Date().toISOString().slice(0, 10);
 
-// Run a task - research and update docs via MCP + filesystem tools
+// Run research and update docs
 const event$ = agent.runTask(
   [
     `Research updates from official docs/blogs about: ${topic}.`,
