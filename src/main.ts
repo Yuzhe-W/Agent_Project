@@ -261,7 +261,7 @@ if (firecrawlKey) {
 const topic = Deno.env.get("DOCS_RESEARCH_TOPIC");
 const today = new Date().toISOString().slice(0, 10);
 
-// Run research and update docs
+// Task: Run research and update docs
 const event$ = agent.runTask(
   [
     `Research updates from official docs/blogs about: ${topic}.`,
